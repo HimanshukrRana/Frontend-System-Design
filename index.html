@@ -199,8 +199,163 @@ details.qa .ans{margin:12px 0 0;border-top:1px solid var(--border);padding-top:1
   .node.active,.enter{animation:none!important}
   *,*::before,*::after{transition-duration:.01ms!important}
 }
+
+/* ---------- landing page ---------- */
+body.is-landing .sidebar,body.is-landing .mobilebar,body.is-landing #drawer-root{display:none!important}
+body.is-landing .layout{display:block;max-width:none}
+body.is-landing main{max-width:none;padding:0}
+.lp{overflow-x:clip}
+.lp-wrap{max-width:72rem;margin:0 auto;padding-left:20px;padding-right:20px}
+@media(min-width:640px){.lp-wrap{padding-left:32px;padding-right:32px}}
+.lp-nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top,0px)}
+.lp-nav-in{display:flex;align-items:center;gap:16px;min-height:64px}
+.lp-brand{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 0;margin-right:auto}
+.lp-mark{width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--accent-ink)}
+@media(prefers-color-scheme:dark){.lp-mark{background:var(--surface2)}}
+.lp-mark svg{width:24px;height:24px}
+.lp-brand-name{display:block;font-weight:700;font-size:16px;line-height:1.15;color:var(--text)}
+.lp-brand-sub{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.lp-links{display:none;gap:4px}
+@media(min-width:820px){.lp-links{display:flex}}
+.lp-links button{padding:8px 12px;font-size:14px;font-weight:600;color:var(--dim);border-radius:8px}
+.lp-links button:hover{color:var(--text);background:var(--surface2)}
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:700;border:1px solid transparent;text-align:center;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.lp-btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 8px 22px rgba(37,99,235,.28)}
+.lp-btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(37,99,235,.34)}
+.lp-btn-ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.lp-btn-ghost:hover{transform:translateY(-2px);border-color:var(--accent)}
+.lp-btn-nav{padding:10px 20px;font-size:14px;flex-shrink:0}
+@media(max-width:560px){.lp-brand-sub{display:none}.lp-btn-nav{padding:9px 16px}}
+.lp-hero{position:relative;border-bottom:1px solid var(--border);
+  background-image:linear-gradient(color-mix(in srgb,var(--border) 50%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--border) 50%,transparent) 1px,transparent 1px);
+  background-size:38px 38px;background-position:center top}
+.lp-hero-grid{display:grid;gap:44px;padding-top:52px;padding-bottom:60px;align-items:center}
+@media(min-width:960px){.lp-hero-grid{grid-template-columns:1.05fr .95fr;padding-top:84px;padding-bottom:92px}}
+.lp-eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--accent);margin:0}
+.lp-hero h1{font-size:42px;line-height:1.08;margin-top:16px;font-weight:700;letter-spacing:-.01em}
+@media(min-width:640px){.lp-hero h1{font-size:60px}}
+.lp-hero h1 em{font-style:italic;color:var(--coral)}
+.lp-lede{margin:20px 0 0;font-size:18px;line-height:1.7;color:var(--dim);max-width:34rem}
+.lp-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.lp-hero-note{margin:16px 0 0;font-size:14px;color:var(--dim)}
+.lp-hero-note strong{color:var(--text)}
+.lp-visual{position:relative;min-width:0}
+.lp-window{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 30px 60px rgba(13,27,46,.16);overflow:hidden}
+.lp-winbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface2)}
+.lp-dots{display:flex;gap:6px}
+.lp-dots span{width:10px;height:10px;border-radius:999px}
+.lp-url{font-size:12px;color:var(--dim);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-winbody{padding:22px 20px 24px}
+.lp-win-title{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--dim);margin:0 0 16px}
+.lp-flow{list-style:none;margin:0;padding:0;position:relative}
+.lp-flow::before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:var(--border)}
+.lp-flow li{position:relative;display:flex;align-items:center;gap:14px;padding:7px 0}
+.lp-node-num{position:relative;z-index:1;width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:999px;border:2px solid var(--border);background:var(--surface);font-size:12px;font-weight:700;color:var(--dim);animation:lpNode 7.5s ease-in-out infinite}
+.lp-flow li:nth-child(2) .lp-node-num{animation-delay:1.5s}
+.lp-flow li:nth-child(3) .lp-node-num{animation-delay:3s}
+.lp-flow li:nth-child(4) .lp-node-num{animation-delay:4.5s}
+.lp-flow li:nth-child(5) .lp-node-num{animation-delay:6s}
+@keyframes lpNode{0%,100%{background:var(--surface);border-color:var(--border);color:var(--dim);transform:scale(1)}4%,16%{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:scale(1.14)}22%{background:var(--surface);border-color:var(--border);color:var(--dim);transform:scale(1)}}
+.lp-node-text{min-width:0}
+.lp-node-text strong{display:block;font-size:15px;line-height:1.3}
+.lp-node-text span{display:block;font-size:13px;color:var(--dim);line-height:1.45}
+.lp-chips{position:absolute;inset:0;pointer-events:none;z-index:3}
+.lp-float-chip{position:absolute;pointer-events:auto;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--text);box-shadow:0 10px 24px rgba(13,27,46,.14);display:inline-flex;align-items:center;gap:7px;animation:lpFloat 5s ease-in-out infinite alternate;white-space:nowrap}
+.lp-float-chip:hover{border-color:var(--accent)}
+.lp-float-chip i{width:8px;height:8px;border-radius:999px;flex-shrink:0}
+@keyframes lpFloat{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+.lp-chip-1{top:-16px;right:6%}
+.lp-chip-2{top:38%;left:-18px;animation-delay:1.2s}
+.lp-chip-3{bottom:16%;right:-10px;animation-delay:2s}
+.lp-chip-4{bottom:-16px;left:10%;animation-delay:.6s}
+@media(max-width:640px){.lp-url-extra{display:none}.lp-chip-2{left:0}.lp-chip-3{right:0}.lp-float-chip{font-size:12px;padding:6px 11px}}
+.lp-stats{border-bottom:1px solid var(--border);background:var(--surface)}
+.lp-stats-grid{display:grid;grid-template-columns:1fr 1fr}
+@media(min-width:820px){.lp-stats-grid{grid-template-columns:repeat(4,1fr)}}
+.lp-stat{padding:26px 20px 26px 24px;border-right:1px solid var(--border)}
+.lp-stat:first-child{padding-left:0}
+.lp-stat:last-child{border-right:none}
+@media(max-width:819px){.lp-stat:nth-child(odd){padding-left:0}.lp-stat:nth-child(2){border-right:none}.lp-stat:nth-child(1),.lp-stat:nth-child(2){border-bottom:1px solid var(--border)}.lp-stat:nth-child(3),.lp-stat:nth-child(4){padding-top:20px}}
+.lp-stat-num{display:block;font-size:38px;font-weight:700;line-height:1}
+.lp-stat-lbl{display:block;margin-top:8px;font-size:14px;color:var(--dim);line-height:1.5}
+.lp-section{padding:68px 0;scroll-margin-top:76px}
+@media(min-width:960px){.lp-section{padding:92px 0}}
+.lp-section-alt{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.lp-h2{font-size:34px;line-height:1.15;margin:0;font-weight:700}
+@media(min-width:640px){.lp-h2{font-size:44px}}
+.lp-section-lede{margin:16px 0 0;font-size:17px;line-height:1.7;color:var(--dim);max-width:42rem}
+.lp-skill-grid{display:grid;gap:18px;margin-top:42px}
+@media(min-width:700px){.lp-skill-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.lp-skill-grid{grid-template-columns:repeat(3,1fr)}}
+.lp-skill{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.lp-skill:hover{transform:translateY(-4px);border-color:var(--cat);box-shadow:0 18px 36px rgba(13,27,46,.12)}
+.lp-skill-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.lp-skill-num{font-size:15px;font-weight:700;color:var(--cat)}
+.lp-skill-count{font-size:12px;font-weight:700;color:var(--dim)}
+.lp-skill h3{font-size:27px;margin:14px 0 0;line-height:1.15}
+.lp-skill-sub{margin:6px 0 0;font-size:14px;font-weight:700;color:var(--cat)}
+.lp-skill-desc{margin:12px 0 0;font-size:14px;line-height:1.7;color:var(--dim);flex:1}
+.lp-topics{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding:0}
+.lp-topics li{font-size:12px;font-weight:600;background:var(--surface2);border-radius:999px;padding:4px 10px;color:var(--text)}
+.lp-skill-foot{margin-top:20px}
+.lp-skill-open{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-weight:700;font-size:15px;color:var(--cat);padding:4px 0;text-align:left;width:100%}
+.lp-how-grid{display:grid;gap:40px}
+@media(min-width:960px){.lp-how-grid{grid-template-columns:.85fr 1.15fr;gap:64px}}
+.lp-how-side{align-self:start}
+@media(min-width:960px){.lp-how-side{position:sticky;top:104px}}
+.lp-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.lp-steps li{display:flex;gap:20px;padding:22px 4px;border-bottom:1px solid var(--border)}
+.lp-step-num{font-size:15px;font-weight:700;color:var(--coral);padding-top:3px;flex-shrink:0}
+.lp-steps h3{margin:0;font-size:19px}
+.lp-steps p{margin:6px 0 0;color:var(--dim);line-height:1.65;font-size:15px}
+.lp-who-grid{display:grid;gap:36px;margin-top:44px}
+@media(min-width:820px){.lp-who-grid{grid-template-columns:repeat(3,1fr)}}
+.lp-who{border-top:3px solid var(--text);padding-top:22px}
+.lp-who:nth-child(2){border-top-color:var(--accent)}
+.lp-who:nth-child(3){border-top-color:var(--coral)}
+.lp-who h3{font-size:24px;margin:0;line-height:1.25}
+.lp-who p{margin:12px 0 0;color:var(--dim);line-height:1.7;font-size:15px}
+.lp-who button{margin-top:16px;font-weight:700;color:var(--accent);padding:6px 0;text-align:left}
+.lp-featured{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.lp-featured button{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:11px 18px;font-weight:700;font-size:15px;color:var(--text);transition:transform .18s ease,border-color .18s ease}
+.lp-featured button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.lp-featured i{width:9px;height:9px;border-radius:999px;flex-shrink:0}
+.lp-faq{max-width:48rem;margin-top:40px}
+.lp-faq details{border-bottom:1px solid var(--border);padding:6px 0}
+.lp-faq details:first-child{border-top:1px solid var(--border)}
+.lp-faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:16px 4px;line-height:1.45}
+.lp-faq details p{margin:0;padding:0 4px 20px;color:var(--dim);line-height:1.75;max-width:42rem}
+.lp-final{background:#0d1b2e;color:#e6eef7}
+@media(prefers-color-scheme:dark){.lp-final{background:#060f1c;border-top:1px solid var(--border)}}
+.lp-final-in{padding:76px 0;text-align:center}
+.lp-final h2{font-size:36px;line-height:1.15;margin:0 auto;max-width:40rem;font-weight:700}
+@media(min-width:640px){.lp-final h2{font-size:48px}}
+.lp-final p{margin:18px auto 0;color:#9db0c4;line-height:1.7;max-width:36rem;font-size:17px}
+.lp-final .lp-cta-row{justify-content:center}
+.lp-btn-light{background:#ffffff;color:#0d1b2e}
+.lp-btn-light:hover{transform:translateY(-2px)}
+.lp-btn-outline-light{background:transparent;color:#e6eef7;border-color:#33506f}
+.lp-btn-outline-light:hover{transform:translateY(-2px);border-color:#e6eef7}
+.lp-footer{background:#0d1b2e;color:#9db0c4;border-top:1px solid #22354d}
+@media(prefers-color-scheme:dark){.lp-footer{background:#060f1c}}
+.lp-footer-in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-top:30px;padding-bottom:38px}
+.lp-footer .lp-brand-name{color:#e6eef7}
+.lp-footer-links{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.lp-footer-links button{padding:8px 10px;font-size:14px;font-weight:600;color:#9db0c4;border-radius:8px}
+.lp-footer-links button:hover{color:#fff}
+.lp-footer-note{width:100%;font-size:13px;line-height:1.65;margin:0}
+.side-brand{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:4px 4px 16px;border-radius:12px}
+.side-brand strong{display:block;font-size:15px;line-height:1.25;color:var(--text)}
+.side-brand small{display:block;font-size:12px;font-weight:600;color:var(--accent);margin-top:2px}
+@supports (animation-timeline:view()){
+  .lp-reveal{animation:lpRise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes lpRise{from{transform:translateY(22px)}to{transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+  .lp-node-num,.lp-float-chip,.lp-reveal{animation:none!important}
+}
 @media print{
-  .sidebar,.mobilebar,.toc,.diagram-controls,.deploy{display:none!important}
+  .sidebar,.mobilebar,.toc,.diagram-controls,.deploy,.lp-nav,.lp-footer{display:none!important}
   main{max-width:none}
 }
 </style>
@@ -263,7 +418,7 @@ function resumeItem(){
 }
 
 /* ---------- state ---------- */
-var view = { type:"home" };
+var view = { type:"landing" };
 var drawerOpen = false;
 var query = "", categoryFilter = "all", statusFilter = "all";
 var notice = "", confirmReset = false;
@@ -275,7 +430,8 @@ function esc(s){
     .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 }
 function go(next){
-  var hash = next.type==="home" ? "#/" :
+  var hash = next.type==="landing" ? "#/" :
+    next.type==="learn" ? "#/learn" :
     next.type==="category" ? "#/category/"+next.id : "#/lesson/"+next.id;
   if(window.location.hash === hash){ applyView(next); }
   else { window.location.hash = hash; }
@@ -292,7 +448,8 @@ function viewFromHash(){
   if(m && BY_ID[m[1]]) return { type:"lesson", id:m[1] };
   m = h.match(/^#\/category\/([\w-]+)$/);
   if(m && CAT_BY_ID[m[1]]) return { type:"category", id:m[1] };
-  return { type:"home" };
+  if(h==="#/learn" || h==="#/home") return { type:"learn" };
+  return { type:"landing" };
 }
 window.addEventListener("hashchange", function(){ applyView(viewFromHash()); });
 
@@ -302,8 +459,10 @@ function sidebarHTML(){
   var activeCatId = view.type==="category" ? view.id :
     view.type==="lesson" && BY_ID[view.id] ? BY_ID[view.id].category.id : null;
   var html = '<nav class="side" aria-label="Skill sets">';
-  html += '<button type="button" class="side-home'+(view.type==="home"?" active":"")+'" data-action="home"'+
-    (view.type==="home"?' aria-current="page"':"")+'><span>Learning map</span>'+
+  html += '<button type="button" class="side-brand" data-action="landing" aria-label="Frontend System Design — back to home page">'+
+    brandMark()+'<span><strong>Frontend System Design</strong><small>← Back to home</small></span></button>';
+  html += '<button type="button" class="side-home'+(view.type==="learn"?" active":"")+'" data-action="learn"'+
+    (view.type==="learn"?' aria-current="page"':"")+'><span>Learning map</span>'+
     '<span class="mono" style="font-size:14px">'+done+'/'+TOTAL+'</span></button>';
   html += '<div class="bar" style="margin-top:12px" aria-hidden="true"><div style="width:'+pct(done,TOTAL)+'%;background:var(--accent)"></div></div>';
   html += '<p class="dim" style="margin:8px 0 0;font-size:12px">'+pct(done,TOTAL)+'% of all 180 concepts complete</p>';
@@ -349,10 +508,17 @@ function sidebarHTML(){
   return html;
 }
 function renderChrome(){
+  if(view.type==="landing"){
+    document.getElementById("sidebar").innerHTML = "";
+    document.getElementById("mobilebar").innerHTML = "";
+    document.getElementById("drawer-root").innerHTML = "";
+    return;
+  }
   document.getElementById("sidebar").innerHTML = sidebarHTML();
   var done = doneCount(), resume = resumeItem();
   document.getElementById("mobilebar").innerHTML =
     '<div class="mobilebar-in">'+
+    '<button type="button" class="pill" data-action="landing" aria-label="Back to home page" style="padding:8px 12px">⌂</button>'+
     '<button type="button" class="pill" data-action="drawer-open" aria-label="Open navigation menu">☰ Skill sets</button>'+
     '<span class="mono" style="font-size:14px;font-weight:700" aria-label="'+done+' of '+TOTAL+' concepts complete">'+done+'/'+TOTAL+' done</span>'+
     (resume ? '<button type="button" class="pill pill-accent" data-action="lesson" data-id="'+resume.concept.id+
@@ -488,7 +654,7 @@ function categoryHTML(cat){
   var d = catDone(cat);
   var next = items.filter(function(i){ return !completed[i.concept.id]; })[0];
   var html = '<div class="enter cat-hero">'+
-    '<button type="button" class="backbtn" data-action="home" aria-label="Back to learning map">← Learning map</button>'+
+    '<button type="button" class="backbtn" data-action="learn" aria-label="Back to learning map">← Learning map</button>'+
     '<p class="kicker mono" style="color:'+cat.color+';margin:20px 0 0">SKILL SET · '+d+'/20 COMPLETE · '+pct(d,20)+'%</p>'+
     '<h1 class="display">'+esc(cat.title)+'</h1>'+
     '<p style="margin:4px 0 0;font-size:18px;font-weight:600;color:'+cat.color+'">'+esc(cat.subtitle)+'</p>'+
@@ -702,16 +868,218 @@ function lessonHTML(item){
   return html;
 }
 
+
+/* ---------- landing page ---------- */
+function brandMark(){
+  return '<span class="lp-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none">'+
+    '<circle cx="20" cy="18" r="7" fill="#ffffff"/><circle cx="44" cy="18" r="7" fill="#f0b35e"/>'+
+    '<circle cx="32" cy="46" r="7" fill="#ffffff"/>'+
+    '<path d="M25 22l4 17M39 22l-4 17M27 18h10" stroke="#ffffff" stroke-width="3"/></svg></span>';
+}
+function landingHTML(){
+  var done = doneCount(), resume = resumeItem();
+  var started = done>0 || !!lastId;
+  var primary = started && resume
+    ? '<button type="button" class="lp-btn lp-btn-primary" data-action="lesson" data-id="'+resume.concept.id+
+      '" aria-label="Continue learning: '+esc(resume.concept.title)+'">Continue Learning →</button>'
+    : '<button type="button" class="lp-btn lp-btn-primary" data-action="learn" aria-label="Start learning">Start Learning →</button>';
+  var heroNote = started
+    ? '<strong>'+done+' of '+TOTAL+' concepts complete.</strong> Pick up right where you left off'+
+      (resume ? ' — next up: '+esc(resume.concept.title)+'.' : '.')
+    : 'No sign-up, no setup. Your progress saves automatically in this browser as you go.';
+  var floatChips = [["hydration","Hydration","lp-chip-1"],["lcp","LCP","lp-chip-2"],
+    ["jwt","JWT","lp-chip-3"],["virtual-dom","Virtual DOM","lp-chip-4"]];
+  var flow = [["Request","The browser asks for the page"],
+    ["Render","HTML is built — server, edge or browser"],
+    ["Hydrate","JavaScript wakes the page up"],
+    ["Paint","Pixels land on screen, fast"],
+    ["Interact","Taps and clicks feel instant"]];
+  var html = '<div class="lp">';
+
+  /* nav */
+  html += '<header class="lp-nav"><div class="lp-wrap lp-nav-in">'+
+    '<button type="button" class="lp-brand" data-action="scroll-top" aria-label="Frontend System Design — back to top">'+
+    brandMark()+'<span><span class="lp-brand-name">Frontend System Design</span>'+
+    '<span class="lp-brand-sub">180 concepts · 9 skill sets</span></span></button>'+
+    '<nav class="lp-links" aria-label="On this page">'+
+    '<button type="button" data-action="scroll" data-id="lp-skills">Skill Sets</button>'+
+    '<button type="button" data-action="scroll" data-id="lp-how">How It Works</button>'+
+    '<button type="button" data-action="scroll" data-id="lp-who">Who It\u2019s For</button>'+
+    '<button type="button" data-action="scroll" data-id="lp-faq">FAQ</button></nav>'+
+    '<button type="button" class="lp-btn lp-btn-primary lp-btn-nav" data-action="'+(started&&resume?"lesson":"learn")+'"'+
+    (started&&resume?' data-id="'+resume.concept.id+'"':"")+' aria-label="'+(started?"Continue learning":"Start learning")+'">'+
+    (started?"Continue":"Start Learning")+' →</button></div></header>';
+
+  /* hero */
+  html += '<section class="lp-hero"><div class="lp-wrap lp-hero-grid"><div class="enter">'+
+    '<p class="lp-eyebrow mono">RENDERING · PERFORMANCE · STATE · NETWORKING · AND MORE</p>'+
+    '<h1 class="display">Master frontend system design, <em>one clear lesson</em> at a time.</h1>'+
+    '<p class="lp-lede">180 concepts across 9 skill sets — explained from zero for freshers, deep enough '+
+    'for senior interviews. Every lesson starts with a plain-English analogy, then shows you how it works, '+
+    'where it breaks, and exactly how to talk about it in an interview.</p>'+
+    '<div class="lp-cta-row">'+primary+
+    '<button type="button" class="lp-btn lp-btn-ghost" data-action="scroll" data-id="lp-skills" '+
+    'aria-label="Explore the 9 skill sets">Explore the 9 Skill Sets</button></div>'+
+    '<p class="lp-hero-note">'+heroNote+'</p></div>';
+  html += '<div class="lp-visual"><div class="lp-window" aria-label="Animated diagram: how a web page comes to life">'+
+    '<div class="lp-winbar"><span class="lp-dots" aria-hidden="true">'+
+    '<span style="background:#e4572e"></span><span style="background:#f0b35e"></span><span style="background:#15803d"></span></span>'+
+    '<span class="lp-url mono">your-app.dev<span class="lp-url-extra"> — how a page comes to life</span></span></div>'+
+    '<div class="lp-winbody"><p class="lp-win-title mono">FROM REQUEST TO INTERACTIVE</p><ol class="lp-flow">'+
+    flow.map(function(f,i){
+      return '<li><span class="lp-node-num mono" aria-hidden="true">'+(i+1)+'</span>'+
+        '<span class="lp-node-text"><strong>'+f[0]+'</strong><span>'+f[1]+'</span></span></li>';
+    }).join("")+'</ol></div></div><div class="lp-chips">'+
+    floatChips.map(function(c){
+      var item = BY_ID[c[0]];
+      return item ? '<button type="button" class="lp-float-chip '+c[2]+'" data-action="lesson" data-id="'+c[0]+
+        '" aria-label="Open lesson: '+esc(item.concept.title)+'"><i style="background:'+item.category.color+
+        '" aria-hidden="true"></i>'+esc(c[1])+'</button>' : "";
+    }).join("")+'</div></div></div></section>';
+
+  /* stats */
+  var stats = [[TOTAL,"concepts, each a full lesson"],["9","skill sets, in a sensible order"],
+    [TOTAL,"animated diagrams — one per lesson"],["360","interview questions with strong answers"]];
+  html += '<section class="lp-stats" aria-label="Course at a glance"><div class="lp-wrap lp-stats-grid">'+
+    stats.map(function(st){
+      return '<div class="lp-stat"><span class="lp-stat-num display">'+st[0]+'</span>'+
+        '<span class="lp-stat-lbl">'+st[1]+'</span></div>';
+    }).join("")+'</div></section>';
+
+  /* skill sets */
+  html += '<section class="lp-section" id="lp-skills" tabindex="-1" aria-labelledby="lp-skills-h"><div class="lp-wrap">'+
+    '<h2 class="lp-h2 display lp-reveal" id="lp-skills-h">The 9 skill sets</h2>'+
+    '<p class="lp-section-lede lp-reveal">The full map of frontend system design, in the order it makes sense to learn it. '+
+    'Work through them in sequence, or jump straight to the area your next interview will probe.</p>'+
+    '<div class="lp-skill-grid">';
+  CATEGORIES.forEach(function(cat, i){
+    var d = catDone(cat);
+    html += '<article class="lp-skill lp-reveal" style="--cat:'+cat.color+'" data-action="category" data-id="'+cat.id+'">'+
+      '<div class="lp-skill-top"><span class="lp-skill-num mono">'+String(i+1).padStart(2,"0")+' / 09</span>'+
+      '<span class="lp-skill-count mono">'+(d>0 ? d+"/20 DONE" : "20 CONCEPTS")+'</span></div>'+
+      '<h3 class="display">'+esc(cat.title)+'</h3>'+
+      '<p class="lp-skill-sub">'+esc(cat.subtitle)+'</p>'+
+      '<p class="lp-skill-desc">'+esc(cat.description)+'</p>'+
+      '<ul class="lp-topics" aria-label="Example topics in '+esc(cat.title)+'">'+
+      cat.concepts.slice(0,4).map(function(c){ return '<li>'+esc(c.title)+'</li>'; }).join("")+
+      '<li>+16 more</li></ul>'+
+      '<div class="lp-skill-foot">'+
+      (d>0 ? '<div class="bar" aria-hidden="true"><div style="width:'+pct(d,20)+'%;background:'+cat.color+'"></div></div>' : "")+
+      '<button type="button" class="lp-skill-open" data-action="category" data-id="'+cat.id+'" '+
+      'aria-label="Open '+esc(cat.title)+' skill set, 20 concepts"><span>'+
+      (d===20?"Review all 20 concepts":d>0?"Continue this skill set":"Start this skill set")+
+      '</span><span aria-hidden="true">→</span></button></div></article>';
+  });
+  html += '</div></div></section>';
+
+  /* how each lesson works */
+  var anatomy = [
+    ["Plain-English analogy","Every concept opens with a real-life comparison, so the idea clicks before any jargon shows up."],
+    ["What it is, and why it exists","The definition in simple words, plus the problem it was invented to solve."],
+    ["Animated diagram","Watch the flow step by step — play it, pause it, or tap through at your own pace."],
+    ["Real-world example + code","How it shows up in actual products, with a short code snippet you can copy."],
+    ["Trade-offs, honestly","When to use it, when to avoid it, and the pros and cons interviewers love to probe."],
+    ["Common mistakes","The misconceptions and foot-guns that catch freshers and experienced devs alike."],
+    ["Interview Q&A","Likely questions with strong sample answers — try answering aloud, then reveal."]];
+  html += '<section class="lp-section lp-section-alt" id="lp-how" tabindex="-1" aria-labelledby="lp-how-h">'+
+    '<div class="lp-wrap lp-how-grid"><div class="lp-how-side lp-reveal">'+
+    '<h2 class="lp-h2 display" id="lp-how-h">How each lesson works</h2>'+
+    '<p class="lp-section-lede">No 40-minute videos, no walls of documentation. Every one of the 180 lessons '+
+    'follows the same rhythm, so you always know where you are — and each one ends with takeaways worth revising.</p>'+
+    '<div class="lp-cta-row"><button type="button" class="lp-btn lp-btn-ghost" data-action="lesson" data-id="csr-vs-ssr" '+
+    'aria-label="See a real lesson: CSR vs SSR">See a real lesson: CSR vs SSR →</button></div></div>'+
+    '<ol class="lp-steps">'+
+    anatomy.map(function(a,i){
+      return '<li class="lp-reveal"><span class="lp-step-num mono" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span>'+
+        '<div><h3>'+a[0]+'</h3><p>'+a[1]+'</p></div></li>';
+    }).join("")+'</ol></div></section>';
+
+  /* who it is for + featured */
+  var who = [
+    ["Freshers starting from zero","You know some HTML, CSS and JavaScript, but words like hydration and reconciliation feel like a wall. Start at lesson one — nothing is assumed, everything is explained before it is used.","lesson","csr-vs-ssr","Start with CSR vs SSR"],
+    ["Preparing for interviews","Frontend system design rounds reward structured thinking, not memorised definitions. The trade-offs, mistakes and Q&A in every lesson are built to turn knowledge into answers.","learn","","Open the learning map"],
+    ["Working devs filling gaps","You ship features every week but caching headers, security headers or observability never quite got learned properly. Jump to the skill set you need and close the gap in an evening.","category","caching","Jump to Caching"]];
+  html += '<section class="lp-section" id="lp-who" tabindex="-1" aria-labelledby="lp-who-h"><div class="lp-wrap">'+
+    '<h2 class="lp-h2 display lp-reveal" id="lp-who-h">Who it\u2019s for</h2>'+
+    '<div class="lp-who-grid">'+
+    who.map(function(w){
+      return '<div class="lp-who lp-reveal"><h3 class="display">'+w[0]+'</h3><p>'+w[1]+'</p>'+
+        '<button type="button" data-action="'+w[2]+'"'+(w[3]?' data-id="'+w[3]+'"':"")+
+        ' aria-label="'+esc(w[4])+'">'+w[4]+' →</button></div>';
+    }).join("")+'</div>';
+  var featured = ["csr-vs-ssr","hydration","lcp","tanstack-query","websockets","xss","micro-frontends","service-workers"];
+  html += '<h3 class="display lp-reveal" style="font-size:26px;margin:64px 0 0">Popular starting points</h3>'+
+    '<p class="dim lp-reveal" style="margin:8px 0 0">Not sure where to begin? These lessons come up again and again in interviews.</p>'+
+    '<div class="lp-featured lp-reveal">'+
+    featured.map(function(id){
+      var item = BY_ID[id];
+      return item ? '<button type="button" data-action="lesson" data-id="'+id+'" aria-label="Open lesson: '+
+        esc(item.concept.title)+'"><i style="background:'+item.category.color+'" aria-hidden="true"></i>'+
+        esc(item.concept.title)+'</button>' : "";
+    }).join("")+'</div></div></section>';
+
+  /* FAQ */
+  var faqs = [
+    ["Is this really beginner friendly?",
+     "Yes. Every lesson assumes you are meeting the concept for the first time: an analogy first, plain-English definitions, then depth. If you can build a basic web page, you can start at lesson one and follow along."],
+    ["How long does it take to finish all 180?",
+     "That is up to your pace — each lesson is a focused read, not a course module. At two or three lessons a day you would cover the full map in about two to three months; before an interview, most people cherry-pick the skill sets they need."],
+    ["Does my progress save?",
+     "Yes, automatically, in this browser — completed lessons, your place in each skill set, and a resume point. It is stored per browser and device, so progress on your phone will not appear on your laptop."],
+    ["Do I have to go in order?",
+     "The order is deliberate — rendering before performance, state before networking — and following it makes later lessons easier. But every lesson stands on its own, so jumping to a topic you need today is completely fine."],
+    ["Can I deploy this on my own link?",
+     "Yes — the whole site is one self-contained HTML file with no build step and no server. Download it below and drop it on Netlify, Vercel or GitHub Pages; each visitor\u2019s progress saves in their own browser."]];
+  html += '<section class="lp-section lp-section-alt" id="lp-faq" tabindex="-1" aria-labelledby="lp-faq-h">'+
+    '<div class="lp-wrap"><h2 class="lp-h2 display lp-reveal" id="lp-faq-h">Questions, answered</h2>'+
+    '<div class="lp-faq lp-reveal">'+
+    faqs.map(function(f){
+      return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>';
+    }).join("")+'</div></div></section>';
+
+  /* final CTA + footer */
+  html += '<section class="lp-final"><div class="lp-wrap lp-final-in lp-reveal">'+
+    '<h2 class="display">'+(started ? "Your next concept is waiting." : "Your first concept is waiting.")+'</h2>'+
+    '<p>'+(started && resume
+      ? "You left off at "+esc(resume.concept.title)+". A few focused lessons a day and the whole map is yours."
+      : "Start with CSR vs SSR, and let each lesson make the next one easier. 180 concepts from now, frontend system design will feel like common sense.")+'</p>'+
+    '<div class="lp-cta-row">'+
+    (started && resume
+      ? '<button type="button" class="lp-btn lp-btn-light" data-action="lesson" data-id="'+resume.concept.id+
+        '" aria-label="Continue learning: '+esc(resume.concept.title)+'">Continue: '+esc(resume.concept.title)+' →</button>'
+      : '<button type="button" class="lp-btn lp-btn-light" data-action="learn" aria-label="Start learning">Start Learning →</button>')+
+    '<button type="button" class="lp-btn lp-btn-outline-light" data-action="download" '+
+    'aria-label="Download this site as a single HTML file">⬇ Download index.html</button></div></div></section>';
+  html += '<footer class="lp-footer"><div class="lp-wrap lp-footer-in">'+
+    '<span style="display:flex;align-items:center;gap:10px">'+brandMark()+
+    '<span><span class="lp-brand-name">Frontend System Design</span>'+
+    '<span class="lp-brand-sub">Learn it once, use it in every interview</span></span></span>'+
+    '<nav class="lp-footer-links" aria-label="Footer">'+
+    '<button type="button" data-action="scroll" data-id="lp-skills">Skill Sets</button>'+
+    '<button type="button" data-action="scroll" data-id="lp-how">How It Works</button>'+
+    '<button type="button" data-action="scroll" data-id="lp-faq">FAQ</button>'+
+    '<button type="button" data-action="learn">Learning Map</button>'+
+    '<button type="button" data-action="download" aria-label="Download this site as a single HTML file">Download index.html</button></nav>'+
+    '<p class="lp-footer-note">180 concepts · 9 skill sets · animated diagrams, code examples and interview Q&A in every lesson.'+
+    (done>0 ? ' You have completed '+done+' of '+TOTAL+' so far — keep going.' : "")+'</p>'+
+    '</div></footer></div>';
+  return html;
+}
+
 /* ---------- render + events ---------- */
 function render(){
   stopDiagramTimer();
+  document.body.classList.toggle("is-landing", view.type==="landing");
   renderChrome();
   var html = "";
   if(notice){
-    html += '<p class="notice" role="status">'+esc(notice)+
+    var noticeHTML = '<p class="notice" role="status">'+esc(notice)+
       '<button type="button" data-action="dismiss-notice" aria-label="Dismiss notice">Dismiss</button></p>';
+    html += view.type==="landing"
+      ? '<div class="lp-wrap" style="padding-top:16px">'+noticeHTML+'</div>' : noticeHTML;
   }
-  if(view.type==="home") html += homeHTML();
+  if(view.type==="landing") html += landingHTML();
+  else if(view.type==="learn") html += homeHTML();
   else if(view.type==="category"){
     var cat = CAT_BY_ID[view.id];
     html += cat ? categoryHTML(cat) : "<p>Skill set not found.</p>";
@@ -752,7 +1120,18 @@ document.addEventListener("click", function(ev){
   var el = ev.target.closest ? ev.target.closest("[data-action]") : null;
   if(!el) return;
   var action = el.getAttribute("data-action"), id = el.getAttribute("data-id");
-  if(action==="home") go({ type:"home" });
+  if(action==="landing") go({ type:"landing" });
+  else if(action==="learn" || action==="home") go({ type:"learn" });
+  else if(action==="scroll"){
+    var target = document.getElementById(id);
+    if(target){
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block:"start" });
+      target.focus({ preventScroll:true });
+    }
+  }
+  else if(action==="scroll-top"){
+    window.scrollTo({ top:0, behavior: reducedMotion ? "auto" : "smooth" });
+  }
   else if(action==="category") go({ type:"category", id:id });
   else if(action==="lesson") go({ type:"lesson", id:id });
   else if(action==="drawer-open"){ drawerOpen = true; renderChrome(); }
